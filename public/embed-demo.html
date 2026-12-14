@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="./bell-choir-icon.png" type="image/png">
+  <title>New Year Bell Choir · HTML demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #243a33; background: #e9eee9; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 1080px; margin: auto; padding: 24px 16px 40px; }
+    h1 { font-size: 1.4rem; margin: 0 0 7px; }
+    details { margin: 12px 0; }
+    summary { cursor: pointer; }
+    #narrow:checked ~ #demo-choir { max-width: 360px; margin-inline: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>New Year Bell Choir on a sample site</h1>
+    <input id="narrow" type="checkbox">
+    <label for="narrow">Narrow container</label>
+    <details>
+      <summary>Open a section on the host page</summary>
+      <p>This text belongs to the host page.</p>
+    </details>
+    <div id="demo-choir"></div>
+    <p id="receipt" role="status">Waiting for the first phrase.</p>
+  </main>
+  <script>
+    document.addEventListener('new-year-bell-choir:phrase', event => {
+      document.getElementById('receipt').textContent = 'The host received phrase ' + event.detail.cycle + ' of “' + event.detail.title + '”.'
+    })
+  </script>
+  <script defer src="./new-year-bell-choir.js" data-target="#demo-choir"></script>
+</body>
+</html>
